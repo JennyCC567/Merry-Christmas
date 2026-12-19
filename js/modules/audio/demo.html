@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soundtrack 模块试听 — 零音频文件的环境音系统</title>
+<style>
+  body { font-family: -apple-system, "PingFang SC", sans-serif; max-width: 640px; margin: 40px auto; padding: 0 20px; background: #101418; color: #e8e6e1; }
+  h1 { font-size: 18px; } p { line-height: 1.7; font-size: 14px; color: #9aa3ad; }
+  button { background: #2a323c; color: #e8e6e1; border: 1px solid #3d4753; border-radius: 8px; padding: 10px 16px; margin: 4px 6px 4px 0; font-size: 14px; cursor: pointer; }
+  button:hover { background: #35404c; }
+  .row { margin: 18px 0; } .hint { font-size: 12px; color: #6b7684; }
+</style>
+</head>
+<body>
+<h1>Soundtrack 模块试听</h1>
+<p>本页仅依赖同目录的 <code>soundtrack.mjs</code>——整站的背景音乐与音效都由这一个模块实时合成，没有任何音频文件。先点「启动音频」（浏览器的自动播放策略要求一次用户手势），再随意点按试听。</p>
+
+<div class="row">
+  <button id="start">启动音频（背景乐）</button>
+  <button id="mute">静音 / 恢复</button>
+  <span class="hint">图层：</span>
+  <button data-layer="0">0 琶音</button>
+  <button data-layer="1">1 +铺底</button>
+  <button data-layer="2">2 +铃铛</button>
+  <button data-layer="3">3 低音变奏</button>
+</div>
+
+<div class="row">
+  <button data-sfx="footstep">脚步声</button>
+  <button data-sfx="chime">叮咚</button>
+  <button data-sfx="foxBell">狐狸铃铛</button>
+  <button data-sfx="shootingStar">流星</button>
+  <button data-sfx="placeStar">放置星星</button>
+  <button data-sfx="trailShimmer">雪径微光</button>
+</div>
+
+<p class="hint">原理速记：拨弦 = 正弦 + 2.001 倍失谐三角波；铃铛 = FM（3.01 倍频调制器接入载波 frequency）；混响 = 16807 线性同余伪随机白噪声生成的 2.2 秒脉冲响应。</p>
+
+<script type="module">
+import { Soundtrack } from "./soundtrack.mjs";
+const sound = new Soundtrack();
+document.getElementById("start").addEventListener("click", () => sound.start());
+document.getElementById("mute").addEventListener("click", () => sound.setMuted(!sound.muted));
+document.querySelectorAll("[data-layer]").forEach(b =>
+  b.addEventListener("click", () => sound.setLayer(Number(b.dataset.layer))));
+document.querySelectorAll("[data-sfx]").forEach(b =>
+  b.addEventListener("click", () => sound[b.dataset.sfx]()));
+</script>
+</body>
+</html>
