@@ -25,4 +25,37 @@ export default {
   waitLabel: "让我想想",
 
   theme: "snow-night",
+
+  // ============ 界面文字（全部可改，{to} 会替换成收信人姓名） ============
+  ui: {
+    pageTitle: "给 {to} 的一场雪夜迎接",   // 浏览器标签页标题
+    loadingText: "正在点亮雪谷",           // 开场加载提示
+    coverTitle: "给 {to}",                 // 封面主标题 / 信封抬头
+    coverSubtitle: "雪落下来了",           // 封面副标题
+    startButton: "走进雪夜",
+    autoTourButton: "自动漫游",
+    autoTourPause: "暂停漫游",
+    autoTourResume: "继续漫游",
+    walkHint: "轻点雪路前行",
+    pickupHint: "拾起星星",
+    carryHint: "提着星星出发",
+    flipHint: "翻面",
+    wishHint: "按住许愿",
+    openLetter: "拆开这封信",
+    acceptEnding: "收下这份雪夜",
+    readAgain: "再读一遍",
+    replayButton: "再走一遍",
+    replyWarm: "你的信我收到了，谢谢你陪我走过这场雪夜。",
+    copyReply: "复制回信",
+    copied: "已复制",
+    saveCard: "保存卡片",
+    keepMoment: "留住这一刻",
+    cardTitle: "圣诞纪念卡",
+    downloadPng: "下载 PNG",
+    cardHint: "也可长按或右键图片保存",
+    backToNight: "返回雪夜",
+    viewSnow: "看雪景",
+    backToCollection: "返回收藏",
+    // 注：分享文案（"我走完这场雪夜啦…"）与纪念卡文件名仍由程序生成，暂未开放
+  },
 };
