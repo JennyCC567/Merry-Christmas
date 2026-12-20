@@ -131,7 +131,7 @@ scoutFirstBend（探路）──到达弯道──▶ snowPlay（扑雪打滚, 1
 | theme | snow-night 雪夜暖金 | aurora-pine 极光松林 |
 
 - `Vh = {...hC}` 是默认版；`qh` 是完整第二版（不同文案、不同结局、不同视觉主题）
-- 外部 `config/story.mjs` 由 `js/loader.js` 在启动前注入，覆盖默认值
+- 开幕分流后，命中 `config/tenants.mjs` 的租户文案由 `js/loader.js` 在启动前注入，覆盖模板默认值
 - 另有隐藏 **studio 编辑模式**：`?studio=1` 打开编辑器，`?studio=preview` 预览（无 `#gift-copy` 模板时启用，见 UI 构造器 L422 附近）
 
 ## 音效 ↔ 剧情映射（模块 js/modules/audio/soundtrack.mjs）
