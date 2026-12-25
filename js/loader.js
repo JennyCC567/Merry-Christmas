@@ -4,6 +4,26 @@ import { runGate } from "./gate.js";
 
 const params = new URLSearchParams(location.search);
 
+// 背景音乐提前在后台缓冲：走进雪夜时循环播放，自动漫游时按时间轴播放
+const bgm = new Audio();
+bgm.preload = "auto";
+bgm.src = new URL("../assets/music.m4a", import.meta.url).href;
+globalThis.__bgmAudio = bgm;
+// 走进雪夜：循环播放背景音乐；加载失败则退回 WebAudio 合成环境音乐
+globalThis.__startWalkBgm = (audio) => {
+  if (!audio) return;
+  audio.__walkBgm = true;
+  bgm.loop = true;
+  bgm.volume = 0.45;
+  bgm.muted = audio.muted;
+  if (!bgm.paused) return;
+  bgm.currentTime = 0;
+  bgm.play().catch(() => {
+    audio.__walkBgm = false;
+    audio.setMusicLevel?.(0.45);
+  });
+};
+
 const tenant = await runGate({
   copy: gateCopy,
   resolve: (name, code) => resolveTenant(tenants, name, code),
